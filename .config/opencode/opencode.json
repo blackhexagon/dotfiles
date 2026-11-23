@@ -1,5 +1,10 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "experimental": {
+    "image_generate": {
+      "model": "openai/gpt-image-2"
+    }
+  },
   "plugins": [
     "opencode-wakatime",
     {
