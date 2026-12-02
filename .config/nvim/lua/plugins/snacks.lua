@@ -3,8 +3,13 @@ return {
     "folke/snacks.nvim",
     opts = {
       picker = {
-        hidden = true,  -- for hidden files
-        ignored = true, -- for .gitignore files
+        -- Top-level `hidden`/`ignored` get overridden by each source's own
+        -- defaults (e.g. sources.files sets hidden = false), so set per source.
+        sources = {
+          files = {
+            hidden = true, -- show dotfiles in <leader>ff
+          },
+        },
       },
     },
   },
