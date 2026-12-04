@@ -16,4 +16,4 @@ go = "latest"
 
 [settings]
 # Supply-chain cooldown for tools resolved by mise (default is 24h)
-minimum_release_age = "7d"
+minimum_release_age = "5d"
