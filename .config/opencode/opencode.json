@@ -50,6 +50,12 @@
         "oauth": {},
         "disabled": true
       },
+      "sentry-work": {
+        "type": "remote",
+        "url": "https://mcp.sentry.dev/mcp/visualio-sro",
+        "oauth": {},
+        "disabled": true
+      },
       "figma": {
         "type": "remote",
         "url": "https://mcp.figma.com/mcp",
