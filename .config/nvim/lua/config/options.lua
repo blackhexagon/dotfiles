@@ -6,3 +6,6 @@
 vim.opt.spell = true
 vim.opt.spelllang = "en_us"
 vim.opt.spelloptions = "camel" -- Don't flag camelCase/PascalCase as spelling errors
+
+-- Load project-local .nvim.lua (asks for :trust on first use / after changes)
+vim.o.exrc = true
