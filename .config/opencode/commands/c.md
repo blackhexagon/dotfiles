@@ -38,7 +38,7 @@ $ARGUMENTS
   `type(optional scope)!: description`
   - Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert.
   - Scope is optional. Use a short noun for the affected area, e.g. `feat(nvim): ...`.
-  - Mark breaking changes with `!` after the type/scope, or with a `BREAKING CHANGE:` footer.
+  - Mark breaking changes with an exclamation mark after the type/scope (`feat(api)!: ...`), or with a `BREAKING CHANGE:` footer.
   - Write the description in English, lowercase, imperative mood.
   - Use the recent commits only to pick a consistent scope naming.
 - Title: at most 72 characters, no trailing period.
