@@ -15,7 +15,6 @@ hl.config({
     slave_count_for_center_master = 0,
     allow_small_split = true,
     new_status = "slave",
-    special_scale_factor = 0.98,
   },
 })
 
