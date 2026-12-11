@@ -39,3 +39,21 @@ for url in "${PLUGINS[@]}"; do
   fi
   omarchy plugin add "$url" --yes
 done
+
+# The omarchy bar and dock commands save shell.json with mv, which replaces the
+# Stow symlink with a detached copy. The plugins then stay disabled, however
+# often this runs.
+CONFIG="$HOME/.config/omarchy/shell.json"
+REPO="$(dirname "$(dirname "$(realpath "$0")")")"
+
+if [[ ! $CONFIG -ef $REPO/.config/omarchy/shell.json ]]; then
+  cat >&2 <<EOF
+
+Warning: $CONFIG is not linked to the dotfiles,
+so the plugins above are installed but not enabled. Relink it as described
+under "Keeping in sync" in README.md:
+
+  cd "$REPO" && stow --adopt . && git diff
+EOF
+  exit 1
+fi

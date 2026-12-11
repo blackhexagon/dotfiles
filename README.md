@@ -13,7 +13,7 @@ are preserved.
 # Install the custom keyboard before applying the Hyprland configuration
 ./scripts/keyboard.sh --user
 
-# The existing Stow installer supports Omarchy and Debian/Ubuntu
+# First run: installs Stow if needed (Omarchy and Debian/Ubuntu), then links
 ./scripts/dotfiles.sh --simulate
 ./scripts/dotfiles.sh
 
@@ -25,9 +25,80 @@ hyprctl configerrors
 omarchy restart terminal
 ```
 
-Stow reports existing configuration conflicts; back up and move conflicting
-target files before applying. `.XCompose` uses standard locale defaults so the
-personal sequences work on both platforms.
+`.XCompose` uses standard locale defaults so the personal sequences work on
+both platforms.
+
+### Keeping in sync
+
+The repository is one Stow package: every file in it is symlinked from the same
+path under `~`. Editing `~/.config/...` therefore edits the repository, and
+`git status` shows the change.
+
+| File | Purpose |
+| --- | --- |
+| `.stowrc` | Options for `stow .`: target `~`, and one link per file instead of per directory, so apps can keep their own files next to the linked ones. |
+| `.stow-local-ignore` | What is not linked: `README.md`, `scripts/`, `keyboard/`, `skills.sh`, `wallpaper.jpg`, `.env.example`. It replaces Stow's built-in ignore list. |
+
+#### After pulling
+
+Run these from the repository root; Stow only reads `.stowrc` from the current
+directory.
+
+```bash
+git pull
+stow .           # link files the pull added
+mise install     # install tools the pull added to .config/mise/config.toml
+hyprctl reload   # when .config/hypr changed
+```
+
+`stow -n -v .` lists what is still unlinked; it prints only the simulation
+notice when everything is in place.
+
+mise runs a tool's `postinstall` only when it installs that tool. On a machine
+that already had Python, install PyGObject once by hand; the Hertz Radio plugin
+needs it:
+
+```bash
+mise exec python -- python -m pip install PyGObject
+```
+
+#### Conflicts
+
+Stow links nothing while any target conflicts, so one stale file leaves every
+newly added file unlinked. A conflict means the target is a real file instead
+of a symlink:
+
+- it existed before the repository tracked it, or
+- an app saved its config by replacing the symlink. The `omarchy bar` and
+  `omarchy dock` commands do this to `shell.json`; changes made in the bar
+  itself keep the link.
+
+Pull those copies into the repository, then decide per file:
+
+```bash
+git status       # commit or stash first; --adopt overwrites the repository copy
+stow --adopt .   # move the live copies into the repository and relink them
+git diff         # commit what the app changed, or drop it with: git restore .
+omarchy-shell shell reloadConfig
+```
+
+#### Shell plugins
+
+`./scripts/omarchy-plugins.sh` only installs the plugins. `shell.json` enables
+them and places them in the bar, so the script fails with a warning when
+`~/.config/omarchy/shell.json` is not linked to the repository: the plugins
+would be installed but stay `disabled` in `omarchy plugin list`.
+
+#### Monitors
+
+Monitors differ per machine. `.config/hypr/monitors/<hostname>.lua` replaces the
+generic defaults in `.config/hypr/monitors.lua` when it exists. To give a
+machine its own setup:
+
+```bash
+$EDITOR .config/hypr/monitors/$(cat /etc/hostname).lua
+stow . && hyprctl reload && hyprctl configerrors
+```
 
 ## Quick Start
 

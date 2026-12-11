@@ -29,11 +29,11 @@ fi
 # Ensure Stow is installed
 install_if_missing stow stow
 
-# The repository is a single Stow package, including its hidden dotfiles.
+# The repository is a single Stow package. Its options live in .stowrc, which
+# Stow only reads from the current directory, and in .stow-local-ignore.
 echo "Applying dotfiles with stow..."
-stow --dir="$DOTFILES_DIR" --target="$HOME" --no-folding \
-    --ignore='^(\.git|\.gitignore|README\.md|scripts|keyboard|omarchy|skills\.sh|wallpaper\.jpg|\.env\.example|\.ruff_cache)$' \
-    "$@" . || exit 1
+cd "$DOTFILES_DIR" || exit 1
+stow "$@" . || exit 1
 
 echo "Dotfiles setup completed!"
 
