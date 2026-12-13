@@ -45,6 +45,7 @@ vi() {
     nvim "$@"
   fi
 }
+alias c='opencode'
 alias ll='eza --long --header --git --icons --all --group-directories-first --time-style=relative'
 alias scripts="cat package.json | jq --color-output '.scripts'"
 if [ "$IS_DEBIAN" = 1 ]; then
