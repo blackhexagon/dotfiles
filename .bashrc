@@ -109,7 +109,9 @@ if [ "$IS_DEBIAN" = 1 ]; then
   export MISE_NODE_VERSION=22
   eval "$(zoxide init bash)"
   eval "$(starship init bash)"
-  eval "$(mise activate bash)"
+  if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate bash)"
+  fi
 fi
 
 [[ ! ${BLE_VERSION-} ]] || ble-attach
