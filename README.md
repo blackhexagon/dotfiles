@@ -91,14 +91,11 @@ would be installed but stay `disabled` in `omarchy plugin list`.
 
 #### Monitors
 
-Monitors differ per machine. `.config/hypr/monitors/<hostname>.lua` replaces the
-generic defaults in `.config/hypr/monitors.lua` when it exists. To give a
-machine its own setup:
-
-```bash
-$EDITOR .config/hypr/monitors/$(cat /etc/hostname).lua
-stow . && hyprctl reload && hyprctl configerrors
-```
+Monitor scale, resolution and arrangement are not versioned. Set them on each
+machine in the Omarchy monitor panel in the top bar, or with
+`omarchy hyprland monitor scaling`. The choice is saved for that monitor in
+`~/.local/state/omarchy/monitors/settings`. `.config/hypr/monitors.lua` keeps
+Omarchy's template with every example commented out.
 
 ## Quick Start
 
