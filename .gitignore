@@ -12,3 +12,5 @@
 .config/lazygit
 .config/systemd
 .ruff_cache
+.config/opencode/service.json
+.config/opencode/plugins/kimaki*/

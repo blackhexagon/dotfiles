@@ -3,5 +3,11 @@
   "theme": {
     "name": "system"
   },
-  "plugins": ["./herdr-opencode"]
+  "plugins": ["./herdr-opencode"],
+  "tabs": {
+    "scope": "cwd",
+    "layout": "vertical",
+    "mode": "on",
+    "indicators": "status"
+  }
 }
