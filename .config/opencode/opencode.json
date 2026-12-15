@@ -29,14 +29,34 @@
           "Authorization": "Bearer {env:UMAMI_API_KEY}"
         }
       },
-      "dokploy": {
+      "dokploy-u2b22": {
         "type": "local",
-        "command": ["npx", "-y", "@dokploy/mcp@latest"],
+        "command": [
+          "infisical", "run", "--silent",
+          "--domain", "https://infisical.trca.dev",
+          "--projectId", "4c47288d-5121-49e2-83b4-35c79b3149f1",
+          "--env", "prod",
+          "--", "sh", "-c", "DOKPLOY_API_KEY=\"$U2B22_API_KEY\" exec npx -y @dokploy/mcp@latest"
+        ],
         "disabled": true,
         "environment": {
           "DOKPLOY_ENABLED_TAGS": "project,environment,server,application,domain,deployment,postgres,redis,registry,vaultProvider,compose,backup,destination,volumeBackups",
-          "DOKPLOY_URL": "https://dokploy.trca.dev",
-          "DOKPLOY_API_KEY": "{env:DOKPLOY_API_KEY}"
+          "DOKPLOY_URL": "https://dokploy.trca.dev"
+        }
+      },
+      "dokploy-sting": {
+        "type": "local",
+        "command": [
+          "infisical", "run", "--silent",
+          "--domain", "https://infisical.trca.dev",
+          "--projectId", "4c47288d-5121-49e2-83b4-35c79b3149f1",
+          "--env", "prod",
+          "--", "sh", "-c", "DOKPLOY_API_KEY=\"$STING_API_KEY\" exec npx -y @dokploy/mcp@latest"
+        ],
+        "disabled": true,
+        "environment": {
+          "DOKPLOY_ENABLED_TAGS": "project,environment,server,application,domain,deployment,postgres,redis,registry,vaultProvider,compose,backup,destination,volumeBackups",
+          "DOKPLOY_URL": "https://sting.visu.cz"
         }
       },
       "resend": {
