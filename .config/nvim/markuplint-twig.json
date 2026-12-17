@@ -1,0 +1,8 @@
+{
+  "parser": { ".*": "@markuplint/nunjucks-parser" },
+  "rules": {
+    "no-unknown-attr": {
+      "options": { "ignoreAttrNamePrefix": ["x-", "@", ":", "hx-"] }
+    }
+  }
+}
