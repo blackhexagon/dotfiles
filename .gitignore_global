@@ -8,3 +8,7 @@
 # Tool configs #
 ################
 .phpactor.json
+
+# Caches #
+##########
+.php-cs-fixer.cache
